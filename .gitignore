@@ -11,7 +11,7 @@ runs/
 logs/
 crash-reports/
 saves/
-screenshots/
+/screenshots/
 
 # IDE & OS
 .idea/
