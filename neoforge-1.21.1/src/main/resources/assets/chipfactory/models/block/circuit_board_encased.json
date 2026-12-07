@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "chipfactory:block/circuit_board_encased_top",
+    "bottom": "chipfactory:block/dissolver_bottom",
+    "side": "chipfactory:block/circuit_board_encased_side"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "chipfactory:block/heatsink_top",
+    "bottom": "chipfactory:block/dissolver_bottom",
+    "side": "chipfactory:block/heatsink_side"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "chipfactory:oven",
+  "input": "chipfactory:raw_gold",
+  "output": "chipfactory:smelted_gold",
+  "ticks": 16
+}

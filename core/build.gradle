@@ -1,0 +1,18 @@
+// Pure Java 21 simulation & baking engine.
+// Zero Minecraft / NeoForge dependencies so it can be shared across MC versions & loaders.
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test', Test).configure {
+    useJUnitPlatform()
+}
+
+jar {
+    manifest {
+        attributes('Automatic-Module-Name': 'com.chipfactory.core')
+    }
+}

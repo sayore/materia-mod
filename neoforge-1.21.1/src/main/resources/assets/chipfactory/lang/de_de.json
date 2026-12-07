@@ -1,0 +1,12 @@
+{
+  "itemGroup.chipfactory.main": "Factory on a Chip",
+  "block.chipfactory.circuit_board": "Circuit-Board",
+  "block.chipfactory.dissolver": "Atom-Dissolver",
+  "block.chipfactory.solidifier": "Atom-Solidifier",
+  "item.chipfactory.chip_wrench": "Chip-Schlüssel",
+  "item.chipfactory.chip_blueprint": "Chip-Bauplan",
+  "item.chipfactory.tier1_washer_part": "Stufe-1-Wäscher-Impeller",
+  "item.chipfactory.tier2_washer_part": "Stufe-2-Vergoldeter Wäscher-Impeller",
+  "item.chipfactory.chip_case": "Ingenieur-Chipkoffer",
+  "block.chipfactory.heatsink": "Thermischer Kühlkörper"
+}
