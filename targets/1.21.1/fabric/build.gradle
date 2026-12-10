@@ -1,0 +1,41 @@
+plugins {
+    id 'multiloader-loader'
+    id 'net.fabricmc.fabric-loom-remap'
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.fabric_loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    implementation project(':core')
+    modApi("teamreborn:energy:${project.tr_energy_version}") {
+        exclude(group: "net.fabricmc.fabric-api")
+    }
+    include("teamreborn:energy:${project.tr_energy_version}")
+}
+
+tasks.named('jar', Jar).configure {
+    from(project(':core').sourceSets.main.output)
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+loom {
+    runs {
+        client { client(); runDirectory.set(layout.projectDirectory.dir('run')) }
+        server { server(); runDirectory.set(layout.projectDirectory.dir('run-server')) }
+    }
+}
+
+def loaderAttribute = Attribute.of('io.github.mcgradleconventions.loader', String)
+['apiElements', 'runtimeElements', 'sourcesElements', 'modCompileClasspath'].each { v ->
+    configurations.named(v) { attributes { attribute(loaderAttribute, 'fabric') } }
+}
+loom.remapConfigurations.configureEach {
+    configurations.named(it.name) { attributes { attribute(loaderAttribute, 'fabric') } }
+}
+sourceSets.configureEach {
+    [it.compileClasspathConfigurationName, it.runtimeClasspathConfigurationName].each { v ->
+        configurations.named(v) { attributes { attribute(loaderAttribute, 'fabric') } }
+    }
+}

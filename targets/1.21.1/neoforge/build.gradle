@@ -1,0 +1,54 @@
+plugins {
+    id 'multiloader-loader'
+    id 'net.neoforged.moddev'
+}
+
+neoForge {
+    version = project.neo_version
+    parchment {
+        minecraftVersion = project.parchment_minecraft_version
+        mappingsVersion = project.parchment_mappings_version
+    }
+    runs {
+        client { client(); gameDirectory.set(layout.projectDirectory.dir('run')) }
+        server { server(); programArgument '--nogui'; gameDirectory.set(layout.projectDirectory.dir('run-server')) }
+        visualTest {
+            client()
+            systemProperty 'chipfactory.visualTest', 'true'
+            programArguments.addAll '--width', '1280', '--height', '720'
+            gameDirectory.set(layout.projectDirectory.dir('run'))
+        }
+    }
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+            sourceSet(project(':core').sourceSets.main)
+        }
+    }
+}
+
+dependencies {
+    implementation project(':core')
+    implementation("dev.ryanhcode.sable-companion:sable-companion-common-1.21.1:${project.sable_companion_version}") {
+        attributes { attribute(Attribute.of('io.github.mcgradleconventions.loader', String), 'common') }
+    }
+    jarJar("dev.ryanhcode.sable-companion:sable-companion-common-1.21.1:[${project.sable_companion_version},)") {
+        attributes { attribute(Attribute.of('io.github.mcgradleconventions.loader', String), 'common') }
+        version { prefer(project.sable_companion_version) }
+    }
+}
+
+tasks.named('jar', Jar).configure {
+    from(project(':core').sourceSets.main.output)
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+def loaderAttribute = Attribute.of('io.github.mcgradleconventions.loader', String)
+['apiElements', 'runtimeElements', 'sourcesElements'].each { v ->
+    configurations.named(v) { attributes { attribute(loaderAttribute, 'neoforge') } }
+}
+sourceSets.configureEach {
+    [it.compileClasspathConfigurationName, it.runtimeClasspathConfigurationName, it.getTaskName(null, 'jarJar')].each { v ->
+        configurations.named(v) { attributes { attribute(loaderAttribute, 'neoforge') } }
+    }
+}

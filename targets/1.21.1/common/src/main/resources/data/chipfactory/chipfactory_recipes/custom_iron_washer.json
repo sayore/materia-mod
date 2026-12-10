@@ -1,0 +1,9 @@
+{
+  "type": "chipfactory:washer",
+  "input": "chipfactory:iron_tailings",
+  "primary": "chipfactory:purified_iron",
+  "tailings": "chipfactory:iron_tailings",
+  "trace": "chipfactory:purified_gold",
+  "trace_chance": 0.005,
+  "min_tier": 2
+}

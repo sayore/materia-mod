@@ -1,0 +1,18 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        mavenCentral()
+        exclusiveContent {
+            forRepository { maven { name = 'Fabric'; url = 'https://maven.fabricmc.net/' } }
+            filter { includeGroupAndSubgroups('net.fabricmc') }
+        }
+    }
+}
+
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
+rootProject.name = 'chipfactory-1.20.1'
+includeBuild('build-logic')
+include('common', 'fabric')

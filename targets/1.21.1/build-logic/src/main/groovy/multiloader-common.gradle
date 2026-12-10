@@ -1,0 +1,48 @@
+plugins {
+    id 'java-library'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = "${mod_id}-${project.name}-${minecraft_version}"
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(java_version as int)
+    withSourcesJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = java_version as int
+}
+
+tasks.withType(ProcessResources).configureEach {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    def props = [
+        mod_id                 : mod_id,
+        mod_name               : mod_name,
+        mod_version            : mod_version,
+        mod_authors            : mod_authors,
+        mod_description        : mod_description,
+        mod_license            : mod_license,
+        minecraft_version      : minecraft_version,
+        minecraft_version_range: minecraft_version_range,
+        neo_version            : neo_version,
+        neo_version_range      : neo_version_range,
+        loader_version_range   : loader_version_range,
+        fabric_version         : fabric_version,
+        fabric_loader_version  : fabric_loader_version,
+        java_version           : java_version
+    ]
+    def jsonProps = props.collectEntries { k, v -> [(k): v instanceof String ? v.replace('\n', '\\n') : v] }
+    inputs.properties(props)
+    filesMatching(['META-INF/neoforge.mods.toml']) { expand props }
+    filesMatching(['pack.mcmeta', 'fabric.mod.json', '*.mixins.json']) { expand jsonProps }
+}
+
+tasks.named('test', Test).configure {
+    failOnNoDiscoveredTests = false
+}

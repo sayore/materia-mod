@@ -1,5 +1,25 @@
-// Pure Java 21 simulation & baking engine.
-// Zero Minecraft / NeoForge dependencies so it can be shared across MC versions & loaders.
+plugins {
+    id 'java-library'
+}
+
+group = 'com.chipfactory'
+version = '0.1.0-alpha'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+    withSourcesJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 17
+}
+
+repositories {
+    mavenCentral()
+}
 
 dependencies {
     testImplementation platform('org.junit:junit-bom:5.11.4')

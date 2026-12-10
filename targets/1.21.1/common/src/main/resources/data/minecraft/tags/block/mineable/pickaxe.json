@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "chipfactory:circuit_board",
+    "chipfactory:dissolver",
+    "chipfactory:solidifier",
+    "chipfactory:heatsink"
+  ]
+}

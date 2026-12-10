@@ -1,0 +1,12 @@
+{
+  "itemGroup.chipfactory.main": "Factory on a Chip",
+  "block.chipfactory.circuit_board": "Circuit Board",
+  "block.chipfactory.dissolver": "Atomic Dissolver",
+  "block.chipfactory.solidifier": "Atomic Solidifier",
+  "item.chipfactory.chip_wrench": "Chip Wrench",
+  "item.chipfactory.chip_blueprint": "Chip Blueprint",
+  "item.chipfactory.tier1_washer_part": "Tier 1 Washer Impeller",
+  "item.chipfactory.tier2_washer_part": "Tier 2 Gilded Washer Impeller",
+  "item.chipfactory.chip_case": "Engineer's Chip Case",
+  "block.chipfactory.heatsink": "Thermal Heatsink"
+}

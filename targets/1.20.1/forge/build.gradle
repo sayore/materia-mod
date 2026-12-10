@@ -1,0 +1,60 @@
+plugins {
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+}
+
+group = 'com.chipfactory'
+version = '0.1.0-alpha'
+base.archivesName = 'chipfactory-forge-1.20.1'
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+    runs {
+        client {
+            workingDirectory project.file('run')
+            mods { chipfactory { source sourceSets.main } }
+        }
+        server {
+            workingDirectory project.file('run-server')
+            args '--nogui'
+            mods { chipfactory { source sourceSets.main } }
+        }
+    }
+}
+
+sourceSets.main {
+    java.srcDir '../../../core/src/main/java'
+    java.srcDir '../common/src/main/java'
+    resources.srcDir '../common/src/main/resources'
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.4.29'
+}
+
+tasks.named('processResources', ProcessResources) {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    def props = [
+        mod_id                 : 'chipfactory',
+        mod_name               : 'Factory on a Chip',
+        mod_version            : project.version,
+        mod_authors            : 'ameliek',
+        mod_license            : 'MIT',
+        mod_description        : 'Factorio-style micro-factories on seamless multiblock circuit boards with deterministic percentage processing and O(1) baked execution.',
+        minecraft_version_range: '[1.20.1,1.20.2)',
+        forge_version_range    : '[47.4,)',
+        loader_version_range   : '[47,)'
+    ]
+    inputs.properties props
+    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) { expand props }
+}
+
+tasks.named('jar', Jar) {
+    finalizedBy 'reobfJar'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 17
+}

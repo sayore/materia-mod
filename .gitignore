@@ -1,26 +1,23 @@
-# Gradle & Build
+# Gradle / Build
 .gradle/
 build/
 out/
-*.jar
-!gradle/wrapper/gradle-wrapper.jar
-
-# Minecraft / NeoForge Runtime
+dist/
+targets/**/.gradle/
+targets/**/build/
+targets/**/run/
+targets/**/run-server/
 run/
-runs/
 logs/
-crash-reports/
-saves/
-/screenshots/
 
-# IDE & OS
+# IDEs / Tools
 .idea/
 *.iml
-*.ipr
-*.iws
 .vscode/
+.eclipse/
 .settings/
 .classpath
 .project
+.serena/
+*.swp
 .DS_Store
-Thumbs.db

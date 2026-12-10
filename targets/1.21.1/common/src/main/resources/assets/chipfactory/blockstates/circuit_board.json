@@ -1,0 +1,12 @@
+{
+  "multipart": [
+    {
+      "when": { "encased": "false" },
+      "apply": { "model": "chipfactory:block/circuit_board_unbaked" }
+    },
+    {
+      "when": { "encased": "true" },
+      "apply": { "model": "chipfactory:block/circuit_board_encased" }
+    }
+  ]
+}
